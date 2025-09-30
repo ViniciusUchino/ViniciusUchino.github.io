@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Marketing de Moda no TikTok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Soft Rose -->
+    <!-- Application Structure Plan: A estrutura do aplicativo é uma SPA (Single Page Application) de rolagem vertical, dividida em seções temáticas. Optei por essa abordagem em vez de um relatório linear para criar uma experiência de aprendizado modular e interativa. O usuário pode navegar facilmente através de uma barra de navegação fixa ou rolar para explorar cada conceito fundamental (Psicologia, Formatos, Estratégias, Funil, SEO). Essa arquitetura torna a informação complexa mais digerível e permite que o usuário se concentre em áreas de interesse específicas, facilitando a consulta e a aplicação prática do conhecimento. -->
+    <!-- Visualization & Content Choices: 
+        1. Report Info: Fatores psicológicos que impulsionam a compra. -> Goal: Informar/Educar. -> Viz/Presentation: Cartões de ícones interativos. -> Interaction: Hover para efeito sutil. -> Justification: Apresenta gatilhos mentais de forma visual e concisa. -> Method: HTML/Tailwind.
+        2. Report Info: Eficácia de diferentes formatos de vídeo. -> Goal: Comparar. -> Viz/Presentation: Gráfico de barras horizontais. -> Interaction: Tooltips ao passar o mouse. -> Justification: Permite uma comparação visual rápida do potencial de engajamento de cada formato. -> Library: Chart.js (Canvas).
+        3. Report Info: O processo de vendas no TikTok. -> Goal: Organizar. -> Viz/Presentation: Diagrama de funil vertical. -> Interaction: Navegação por scroll. -> Justification: Estrutura visualmente a jornada do cliente, tornando o processo claro e lógico. -> Method: HTML/Tailwind.
+        4. Report Info: Componentes do TikTok SEO. -> Goal: Informar. -> Viz/Presentation: Seção de "pilares" com texto explicativo. -> Interaction: Layout claro e legível. -> Justification: Divide um tópico técnico em componentes fáceis de entender. -> Method: HTML/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FDF8F5;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 500px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #D97706; /* amber-600 */
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-amber-800">
+                Moda<span class="text-amber-600">Tok</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#psicologia" class="nav-link text-gray-600 font-semibold">Psicologia</a>
+                <a href="#formatos" class="nav-link text-gray-600 font-semibold">Formatos</a>
+                <a href="#estrategias" class="nav-link text-gray-600 font-semibold">Estratégias</a>
+                <a href="#funil" class="nav-link text-gray-600 font-semibold">Funil de Vendas</a>
+                <a href="#seo" class="nav-link text-gray-600 font-semibold">TikTok SEO</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <span class="text-3xl">☰</span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-2">
+            <a href="#psicologia" class="block text-center py-2 text-gray-600 font-semibold">Psicologia</a>
+            <a href="#formatos" class="block text-center py-2 text-gray-600 font-semibold">Formatos</a>
+            <a href="#estrategias" class="block text-center py-2 text-gray-600 font-semibold">Estratégias</a>
+            <a href="#funil" class="block text-center py-2 text-gray-600 font-semibold">Funil de Vendas</a>
+            <a href="#seo" class="block text-center py-2 text-gray-600 font-semibold">TikTok SEO</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="hero" class="text-center mb-24">
+            <h1 class="text-4xl md:text-6xl font-bold text-amber-800 leading-tight mb-4">O Guia Definitivo para Vender Moda no TikTok</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Desvende as estratégias, a psicologia e os formatos de conteúdo que transformam visualizações em vendas para sua marca de roupas e acessórios.</p>
+        </section>
+
+        <section id="psicologia" class="scroll-mt-24 mb-24">
+            <h2 class="text-3xl font-bold text-center text-amber-800 mb-4">A Mente da Consumidora</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Para vender, primeiro é preciso entender o que chama a atenção e gera o desejo de compra no público feminino. Esta seção explora os principais gatilhos psicológicos que você deve ativar em seus criativos para capturar o interesse e motivar a ação.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">✨</div>
+                    <h3 class="text-xl font-bold mb-2 text-amber-700">Aspiração & Identidade</h3>
+                    <p class="text-gray-600 text-sm">A cliente não compra só uma roupa, ela compra a mulher que deseja ser ao vesti-la. Mostre como seu produto eleva a autoestima e se encaixa no estilo de vida que ela aspira ter.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">💬</div>
+                    <h3 class="text-xl font-bold mb-2 text-amber-700">Prova Social</h3>
+                    <p class="text-gray-600 text-sm">Mulheres confiam na opinião de outras mulheres. Use depoimentos, vídeos de clientes (UGC) e parcerias com influenciadoras para validar a qualidade e o apelo dos seus produtos.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">🏃‍♀️</div>
+                    <h3 class="text-xl font-bold mb-2 text-amber-700">Urgência & Escassez</h3>
+                    <p class="text-gray-600 text-sm">"Últimas peças", "edição limitada", "só até amanhã". Esses gatilhos criam a necessidade de agir agora, combatendo a procrastinação e o medo de perder uma oportunidade (FOMO).</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">🎁</div>
+                    <h3 class="text-xl font-bold mb-2 text-amber-700">Reciprocidade</h3>
+                    <p class="text-gray-600 text-sm">Ofereça valor antes de pedir a venda. Dicas de estilo, tutoriais de como combinar peças e conteúdo educativo geram gratidão e tornam a audiência mais propensa a comprar de você.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="formatos" class="scroll-mt-24 mb-24">
+            <h2 class="text-3xl font-bold text-center text-amber-800 mb-4">Formatos de Conteúdo Vencedores</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">O TikTok é uma plataforma de entretenimento rápido. O formato do seu vídeo é crucial para prender a atenção nos primeiros 3 segundos. Explore abaixo os tipos de conteúdo que mais geram engajamento e conversão no nicho de moda feminina, e veja um comparativo de seu potencial de engajamento.</p>
+            <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                <div class="chart-container">
+                    <canvas id="formatosChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section id="estrategias" class="scroll-mt-24 mb-24">
+            <h2 class="text-3xl font-bold text-center text-amber-800 mb-4">Estratégias de Engajamento e Venda</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Ter bons vídeos não é o suficiente. Você precisa de uma estratégia coesa que construa uma comunidade, gere confiança e direcione o tráfego para sua loja. Aqui estão as táticas essenciais que unem conteúdo e comércio de forma eficaz.</p>
+            <div class="space-y-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover flex items-start space-x-6">
+                    <div class="text-4xl">🤝</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700">Marketing de Influência Autêntico</h3>
+                        <p class="text-gray-600 mt-2">Colabore com micro e nano influenciadoras que realmente amam sua marca. A autenticidade delas gera mais confiança do que parcerias com grandes nomes. Peça por vídeos no estilo "review sincero" ou "um dia usando [sua marca]".</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover flex items-start space-x-6">
+                    <div class="text-4xl">🔄</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700">Conteúdo Gerado pelo Usuário (UGC)</h3>
+                        <p class="text-gray-600 mt-2">Incentive suas clientes a postarem vídeos usando seus produtos. Crie uma hashtag exclusiva (#Use[SuaMarca]) e reposte os melhores conteúdos. UGC é a prova social mais poderosa e gratuita que existe.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover flex items-start space-x-6">
+                    <div class="text-4xl">🚀</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700">Anúncios Nativos (Spark Ads)</h3>
+                        <p class="text-gray-600 mt-2">Use o TikTok Ads para impulsionar seus vídeos de melhor performance. O formato "Spark Ads" permite que você anuncie usando seu próprio conteúdo orgânico, o que o torna menos invasivo e mais eficaz para gerar cliques e conversões.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="funil" class="scroll-mt-24 mb-24">
+            <h2 class="text-3xl font-bold text-center text-amber-800 mb-4">O Funil de Vendas no TikTok</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Entenda como guiar uma pessoa que nunca ouviu falar da sua marca até o momento da compra. Cada etapa do funil requer um tipo diferente de conteúdo e uma chamada para ação (CTA) específica, construindo uma jornada de compra natural e eficiente.</p>
+            <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-4 text-center">
+                <div class="w-full md:w-1/3 p-6 bg-amber-100 rounded-xl card-hover">
+                    <div class="text-3xl font-bold text-amber-700 mb-2">Topo</div>
+                    <h3 class="text-lg font-semibold text-amber-800 mb-2">Atração & Descoberta</h3>
+                    <p class="text-sm text-gray-700 mb-4"><strong>Objetivo:</strong> Alcance e reconhecimento. Fazer com que o máximo de pessoas descubra sua marca.</p>
+                    <p class="text-sm font-semibold text-gray-800"><strong>Conteúdos:</strong> Vídeos virais, trends, dicas rápidas de estilo, "arrume-se comigo" (GRWM).</p>
+                    <p class="text-sm font-semibold text-gray-800 mt-2"><strong>CTA:</strong> "Siga para mais dicas", "Comente o que achou".</p>
+                </div>
+                <div class="text-3xl text-amber-400 transform rotate-90 md:rotate-0">→</div>
+                <div class="w-full md:w-1/3 p-6 bg-amber-200 rounded-xl card-hover">
+                    <div class="text-3xl font-bold text-amber-700 mb-2">Meio</div>
+                    <h3 class="text-lg font-semibold text-amber-800 mb-2">Consideração & Interesse</h3>
+                    <p class="text-sm text-gray-700 mb-4"><strong>Objetivo:</strong> Educar e gerar desejo. Mostrar por que seu produto é a melhor escolha.</p>
+                    <p class="text-sm font-semibold text-gray-800"><strong>Conteúdos:</strong> Detalhes do produto, "unboxing", bastidores da marca, como usar uma peça de 3 formas diferentes.</p>
+                    <p class="text-sm font-semibold text-gray-800 mt-2"><strong>CTA:</strong> "Visite nosso site", "Qual seu look favorito?".</p>
+                </div>
+                <div class="text-3xl text-amber-400 transform rotate-90 md:rotate-0">→</div>
+                <div class="w-full md:w-1/3 p-6 bg-amber-300 rounded-xl card-hover">
+                    <div class="text-3xl font-bold text-amber-700 mb-2">Fundo</div>
+                    <h3 class="text-lg font-semibold text-amber-800 mb-2">Conversão & Compra</h3>
+                    <p class="text-sm text-gray-700 mb-4"><strong>Objetivo:</strong> Levar à ação imediata. Converter o interesse em venda.</p>
+                    <p class="text-sm font-semibold text-gray-800"><strong>Conteúdos:</strong> Depoimentos de clientes, ofertas especiais, lançamentos com contagem regressiva, "últimas unidades".</p>
+                    <p class="text-sm font-semibold text-gray-800 mt-2"><strong>CTA:</strong> "Compre agora no link da bio", "Use o cupom TIKTOK10".</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="seo" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center text-amber-800 mb-4">Dominando o TikTok SEO</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">TikTok não é apenas uma rede social, é também uma ferramenta de busca. Otimizar seu conteúdo para o "SEO" da plataforma garante que seus vídeos sejam encontrados por pessoas que estão ativamente procurando por produtos como os seus. Isso aumenta a longevidade do seu conteúdo e atrai um público altamente qualificado.</p>
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700 mb-2">Palavras-chave na Tela e na Legenda</h3>
+                        <p class="text-gray-600">Pense como sua cliente buscaria. Ela digitaria "vestido de festa" ou "calça de alfaiataria". Use esses termos exatos como texto no vídeo, na legenda e na sua fala. O algoritmo do TikTok lê, ouve e indexa tudo.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700 mb-2">Hashtags Estratégicas</h3>
+                        <p class="text-gray-600">Use uma combinação de 3 a 5 hashtags. Misture hashtags amplas (#modafeminina), de nicho (#vestidomidi) e específicas da sua marca (#[SuaMarca]NewCollection). Isso posiciona seu vídeo para diferentes tipos de busca.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700 mb-2">Áudios em Alta</h3>
+                        <p class="text-gray-600">Utilizar músicas e áudios que estão em alta (trending) pode dar um impulso inicial de visibilidade ao seu vídeo. O algoritmo tende a mostrar mais o conteúdo que usa áudios populares, associando seu vídeo a uma tendência maior.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-700 mb-2">Consistência e Engajamento</h3>
+                        <p class="text-gray-600">Postar com frequência e responder aos comentários sinaliza ao algoritmo que seu perfil é relevante. Quanto mais engajamento seu vídeo recebe (curtidas, comentários, salvamentos), mais o TikTok o mostrará nos resultados de busca e na For You Page.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white mt-24">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+            <p>&copy; 2024 Guia ModaTok. Criado para transformar sua marca no TikTok.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link, #mobile-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const sections = document.querySelectorAll('section');
+            const headerNavLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-80px 0px -50% 0px',
+                threshold: 0
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        headerNavLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            const ctx = document.getElementById('formatosChart').getContext('2d');
+            const formatosChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['GRWM (Arrume-se comigo)', 'Unboxing & Recebidos', 'Dicas de Estilo / Tutoriais', 'Bastidores da Marca', 'Provador Fashion', 'Conteúdo de Humor / Trends'],
+                    datasets: [{
+                        label: 'Potencial de Engajamento',
+                        data: [90, 85, 88, 75, 92, 95],
+                        backgroundColor: [
+                            'rgba(217, 119, 6, 0.2)',
+                            'rgba(217, 119, 6, 0.4)',
+                            'rgba(217, 119, 6, 0.6)',
+                            'rgba(217, 119, 6, 0.8)',
+                            'rgba(217, 119, 6, 1)',
+                            'rgba(180, 83, 9, 1)'
+                        ],
+                        borderColor: [
+                            'rgba(217, 119, 6, 1)',
+                            'rgba(217, 119, 6, 1)',
+                            'rgba(217, 119, 6, 1)',
+                            'rgba(217, 119, 6, 1)',
+                            'rgba(217, 119, 6, 1)',
+                            'rgba(180, 83, 9, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Comparativo de Formatos de Conteúdo',
+                            font: {
+                                size: 16,
+                                weight: 'bold',
+                            },
+                            color: '#4A4A4A'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x + ' / 100';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                             ticks: {
+                                color: '#4A4A4A'
+                             }
+                        },
+                        y: {
+                           ticks: {
+                                color: '#4A4A4A',
+                                autoSkip: false,
+                                callback: function(value) {
+                                    const label = this.getLabelForValue(value);
+                                    if (label.length > 20) {
+                                        return label.substring(0, 20) + '...';
+                                    }
+                                    return label;
+                                }
+                           }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
